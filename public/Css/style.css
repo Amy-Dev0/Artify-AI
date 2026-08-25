@@ -1,0 +1,367 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --color-primery: #e0034d;
+  --color-card: #faf3f3;
+  --color-gradient: #e91e62;
+  --color-placeholder: #bc436c;
+  --color-input: #e6599609;
+  --color-text: #1e1c1c;
+  --color-border: #d7d7d7;
+  --color-accent: #d2225d;
+  /* --color-gradient: linear-gradient(#5c56e1, #8b5cf6); */
+}
+body.dark-theme {
+  --color-card: #550e26;
+  --color-input: #600d2c;
+  --color-text: #f1efef;
+  --color-placeholder: #b3b3b3;
+  --color-border: #64263a;
+  background: var(--color-card);
+  background-image:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(252, 100, 148, 0.15) 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(245, 92, 153, 0.15) 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(219, 91, 144, 0.1) 0%,
+      transparent 40%
+    );
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px;
+  background: linear-gradient(#e91e63, #e91e6359);
+}
+.container {
+  width: 900px;
+  background-color: var(--color-card);
+  border-radius: 23px;
+  position: relative;
+  padding: 32px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px 0 rgb(233 30 99 / 10%);
+}
+body.dark-theme .container {
+  border: 1px solid var(--color-border);
+}
+.container::before {
+  content: "";
+  background-color: var(--color-gradient);
+  width: 100%;
+  height: 5px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header .logo-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.header .logo-wrapper .logo {
+  display: flex;
+  background-color: var(--color-gradient);
+  color: white;
+  border-radius: 15px;
+  width: 56px;
+  height: 55px;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+.header .logo-wrapper h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.header .theme-toggle {
+  border-radius: 50%;
+  background-color: var(--color-input);
+  color: var(--color-placeholder);
+  border-style: none;
+  font-size: 15px;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.header .theme-toggle:hover {
+  color: var(--color-primery);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgb(0, 0, 0, 0.1);
+}
+.main-content {
+  margin: 35px 0 5px;
+}
+
+.main-content .prompt-container {
+  margin-bottom: 20px;
+  width: 100%;
+  position: relative;
+}
+.main-content .prompt-container .prompt-input {
+  width: 100%;
+  min-height: 120px;
+  display: flex;
+  background-color: var(--color-input);
+  line-height: 1.6;
+  font-size: 15px;
+  padding: 16px 20px;
+  color: var(--color-text);
+  border-radius: 15px;
+  border: 1px solid var(--color-border);
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+.main-content .prompt-container .prompt-input:focus {
+  border-color: #ff1a66;
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(255, 26, 152, 0.15);
+}
+.main-content .prompt-container .prompt-input::placeholder {
+  color: var(--color-placeholder);
+}
+.prompt-container .prompt-btn {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  color: #eee;
+  font-size: 14px;
+  opacity: 0.8;
+  cursor: pointer;
+  background-color: var(--color-gradient);
+  border: none;
+  transition: all 0.3s ease;
+}
+.prompt-container .prompt-btn:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgb(0, 0, 0, 0.1);
+}
+.main-content .prompt-actions {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1.2fr 1fr 1.1fr 1fr;
+}
+.prompt-actions .select {
+  position: relative;
+}
+.prompt-actions .select::after {
+  content: "\f078";
+  position: absolute;
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  right: 20px;
+  top: 50%;
+  font-size: 15px;
+  padding-left: 7px;
+  pointer-events: none;
+  color: var(--color-placeholder);
+  background-color: var(--color-input);
+  transform: translateY(-50%);
+}
+.prompt-actions :where(.custom-select, .generate-btn) {
+  padding: 12px 20px;
+  background: var(--color-input);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+.prompt-actions .custom-select {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  appearance: none;
+  color: var(--color-text);
+}
+.prompt-actions .custom-select:is(:focus, :hover) {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(246, 92, 166, 0.1);
+}
+.prompt-actions .generate-btn {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+  padding: 12px 25px;
+  border: none;
+  color: #fff;
+  margin-left: auto;
+  background: var(--color-gradient);
+}
+.prompt-actions .generate-btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.prompt-actions .generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(217, 40, 84, 0.3);
+}
+.main-content .gallery-grid:has(.img-card) {
+  margin-top: 30px;
+}
+
+.main-content .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+}
+.gallery-grid .img-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-input);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  position: relative;
+  border-radius: 16px;
+  aspect-ratio: 1;
+  transition: all 0.5s ease;
+}
+.gallery-grid .img-card .result-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-grid .img-card:not(.loading, .error):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.gallery-grid .img-card:is(.loading, .error) :is(.result-img, .img-overley) {
+  display: none;
+}
+.gallery-grid .img-card .img-overley {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+.gallery-grid .img-card:hover .img-overley {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gallery-grid .img-card .img-dawnload-btn {
+  width: 45px;
+  height: 45px;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+  background: rgba(255, 255, 255, 0.25);
+  transition: all 0.3s ease;
+}
+.gallery-grid .img-card .img-dawnload-btn:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.4);
+}
+.gallery-grid .img-card .status-container {
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  padding: 15px;
+  gap: 15px;
+}
+.gallery-grid .img-card:where(.loading, .error) .status-container {
+  display: flex;
+}
+.gallery-grid .img-card.loading .status-container i,
+.gallery-grid .img-card.error .spinner {
+  display: none;
+}
+.gallery-grid .img-card.error .status-container i {
+  font-size: 25px;
+  color: #ff0056;
+}
+.gallery-grid .img-card.loading .spinner {
+  width: 35px;
+  height: 35px;
+  border: 3px solid var(--color-border);
+  border-radius: 50%;
+  border-top-color: var(--color-primery);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.gallery-grid .img-card .status-container .status-text {
+  color: var(--color-placeholder);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Responsive media Query */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  .header .logo-wrapper .logo {
+    height: 50px;
+    width: 51px;
+    font-size: 20px;
+  }
+
+  .header .logo-wrapper h1 {
+    font-size: 25px;
+  }
+
+  .main-content .prompt-actions {
+    grid-template-columns: 1fr;
+    margin-top: -10px;
+  }
+
+  .prompt-actions .generate-btn {
+    margin: 10px 0 0;
+  }
+  .gallery-grid .img-card .img-overley {
+    opacity: 1;
+  }
+}
