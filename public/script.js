@@ -144,14 +144,14 @@ let creteImageCards = (selectModel, imageCount, aspectRatio, promptText) => {
   gridGallery.innerHTML = "";
 
   for (let i = 0; i < imageCount; i++) {
-    gridGallery.innerHTML += `<div class="img-card loading" id="img-card-${i}" style="aspect-ratio:${aspectRatio}">
-              <div class="status-container">
-                <div class="spinner"></div>
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <p class="status-text">Generating...</p>
-              </div>
-              <img src="test.jpg" class="result-img" />
-            </div>`;
+    gridGallery.innerHTML += `
+  <div class="img-card loading" id="img-card-${i}" style="aspect-ratio:${aspectRatio}">
+    <div class="status-container">
+      <div class="spinner"></div>
+      <i class="fas fa-exclamation-triangle"></i>
+      <p class="status-text">Generating...</p>
+    </div>
+  </div>`;
   }
   generateImages(selectModel, imageCount, aspectRatio, promptText);
 };
